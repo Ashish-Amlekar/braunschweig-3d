@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="An interactive 3D model of Braunschweig with trams, traffic and people: the Schloss, the Rathaus, the Burgplatz and TU Braunschweig.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23a4412d' d='M2 15V7l6-5 6 5v8h-4v-4H6v4z'/></svg>">
+<title>Braunschweig in 3D</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<div id="labels"></div>
+<header class="panel">
+  <h1>Braunschweig</h1>
+  <p>Old town and TU campus</p>
+  <nav id="places"></nav>
+  <button id="tour">▶ Guided tour</button>
+  <label class="life"><input id="life" type="checkbox" checked> Traffic and people</label>
+  <div id="weather" role="group" aria-label="Weather">
+    <button value="clear" aria-pressed="true">Clear</button>
+    <button value="rain" aria-pressed="false">Rain</button>
+    <button value="snow" aria-pressed="false">Snow</button>
+    <button value="fog" aria-pressed="false">Fog</button>
+  </div>
+  <div class="day">
+    <button id="play" aria-label="Play the day">▶</button>
+    <input id="time" type="range" min="0" max="24" step="any" aria-label="Time of day">
+    <output id="clock"></output>
+  </div>
+</header>
+<aside id="card" class="card" aria-live="polite" hidden>
+  <button id="close" aria-label="Close">✕</button>
+  <p id="card-kicker"></p>
+  <h2 id="card-title"></h2>
+  <p id="card-text"></p>
+  <dl id="card-facts"></dl>
+  <div id="tour-controls" hidden>
+    <div class="track"><div id="bar"></div></div>
+    <button id="previous">‹ Back</button>
+    <span id="progress"></span>
+    <button id="next">Next ›</button>
+  </div>
+</aside>
+<footer>Buildings: © <a href="https://www.lgln.niedersachsen.de/" target="_blank" rel="noopener">LGLN</a> 2026, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (modified) · Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></footer>
+<div id="loading"><span id="status">Loading the city…</span></div>
+<script>
+  // Covers failures that stop main.js from running at all, such as an unreachable library or no WebGL.
+  const fail = () => { document.getElementById('status').textContent = 'The city could not be loaded. Check your connection and use a current browser.'; };
+  addEventListener('error', fail, true);
+  addEventListener('unhandledrejection', fail);
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
